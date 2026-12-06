@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi Pusat Massa & Titik Berat — Jungkat-Jungkit</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>Simulasi Pusat Massa &amp; Titik Berat</h1>
+
+    <div class="group-box">
+      <p class="group-title">Kelompok 7</p>
+      <ol class="group-list">
+        <li>Jenni Husnul Khotimah (202513500015)</li>
+        <li>Lena Rahmaeni (202513500021)</li>
+        <li>Siti Waroh Balqis (202513500104)</li>
+      </ol>
+    </div>
+    
+  </header>
+
+  <main class="container">
+    <section class="canvas-wrapper">
+      <canvas id="simCanvas" width="860" height="440"></canvas>
+      <div class="legend">
+        <span><i class="dot dot-pivot"></i> Titik Tumpu (x = 0 cm)</span>
+        <span><i class="dot dot-com"></i> Pusat Massa Sistem (x_pm)</span>
+        <span><i class="dot dot-person-com"></i> Titik Berat Karakter</span>
+      </div>
+    </section>
+
+    <section class="panel-grid">
+      <div class="card card-left">
+        <h2>Karakter Kiri (Biru)</h2>
+        <div class="control-group">
+          <label for="mass1Num">Massa (m1) [kg]</label>
+          <div class="input-row">
+            <input type="range" id="mass1" min="15" max="100" value="40" step="1" />
+            <input type="number" id="mass1Num" min="15" max="100" value="40" step="1" />
+          </div>
+        </div>
+        <div class="control-group">
+          <label for="pos1Num">Jarak dari Tumpuan (d1) [cm]</label>
+          <div class="input-row">
+            <input type="range" id="pos1" min="20" max="200" value="120" step="5" />
+            <input type="number" id="pos1Num" min="20" max="200" value="120" step="5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-right">
+        <h2>Karakter Kanan (Merah)</h2>
+        <div class="control-group">
+          <label for="mass2Num">Massa (m2) [kg]</label>
+          <div class="input-row">
+            <input type="range" id="mass2" min="15" max="100" value="60" step="1" />
+            <input type="number" id="mass2Num" min="15" max="100" value="60" step="1" />
+          </div>
+        </div>
+        <div class="control-group">
+          <label for="pos2Num">Jarak dari Tumpuan (d2) [cm]</label>
+          <div class="input-row">
+            <input type="range" id="pos2" min="20" max="200" value="80" step="5" />
+            <input type="number" id="pos2Num" min="20" max="200" value="80" step="5" />
+          </div>
+        </div>
+      </div>
+
+      <div class="card card-analysis">
+        <div class="analysis-header">
+          <h2>Analisis Perhitungan</h2>
+         <div class="btn-group">
+  <button id="btnBalance" type="button">Seimbang</button>
+  <button id="btnReset" type="button" class="secondary">Reset</button>
+</div>
+        </div>
+
+        <div class="status-banner" id="statusBanner">Status: Seimbang</div>
+
+        <div class="formula-grid">
+          <div class="formula-box">
+            <h3>1. Koordinat Pusat Massa (x_pm)</h3>
+            <p class="formula-text">Rumus: x_pm = [(m1 × x1) + (m2 × x2)] ÷ (m1 + m2)</p>
+            <p id="calcCom" class="calc-result"></p>
+          </div>
+
+          <div class="formula-box">
+            <h3>2. Syarat Keseimbangan Momen Gaya (τ)</h3>
+            <p class="formula-text">Rumus: τ kiri = m1 × d1 | τ kanan = m2 × d2</p>
+            <p id="calcTorque" class="calc-result"></p>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>

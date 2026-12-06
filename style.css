@@ -1,0 +1,332 @@
+:root {
+  --bg: #f4f6f9;
+  --surface: #ffffff;
+  --text: #1e293b;
+  --muted: #64748b;
+  --blue: #2563eb;
+  --red: #dc2626;
+  --green: #16a34a;
+  --amber: #d97706;
+  --border: #e2e8f0;
+}
+
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+  font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--text);
+  line-height: 1.5;
+  padding: 20px;
+}
+
+header {
+  text-align: center;
+  margin-bottom: 20px;
+}
+
+header h1 {
+  font-size: 1.65rem;
+  color: #0f172a;
+}
+
+header p {
+  color: var(--muted);
+  font-size: 0.95rem;
+}
+
+.container {
+  max-width: 920px;
+  margin: 0 auto;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.canvas-wrapper {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 16px;
+  box-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+canvas {
+  width: 100%;
+  max-width: 860px;
+  height: auto;
+  border-radius: 8px;
+  background: linear-gradient(180deg, #e0f2fe 0%, #f8fafc 78%, #dcfce7 78%, #bbf7d0 100%);
+  border: 1px solid #cbd5e1;
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 18px;
+  margin-top: 12px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.legend span {
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.dot {
+  width: 11px;
+  height: 11px;
+  border-radius: 50%;
+  display: inline-block;
+}
+
+.dot-pivot { background: #334155; }
+.dot-com { background: var(--amber); }
+.dot-person-com { background: #9333ea; }
+
+.panel-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+}
+
+.card {
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 12px;
+  padding: 18px;
+  box-shadow: 0 2px 6px rgba(15, 23, 42, 0.04);
+}
+
+.card-left { border-top: 4px solid var(--blue); }
+.card-right { border-top: 4px solid var(--red); }
+.card-analysis {
+  grid-column: 1 / -1;
+  border-top: 4px solid #0f172a;
+}
+
+.card h2 {
+  font-size: 1.05rem;
+  margin-bottom: 12px;
+}
+
+.control-group {
+  margin-bottom: 12px;
+}
+
+.control-group:last-child {
+  margin-bottom: 0;
+}
+
+.control-group label {
+  display: block;
+  font-size: 0.9rem;
+  margin-bottom: 6px;
+}
+
+.input-row {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.input-row input[type="range"] {
+  flex: 1;
+  cursor: pointer;
+}
+
+input[type="number"] {
+  width: 78px;
+  padding: 6px 8px;
+  border: 1px solid #cbd5e1;
+  border-radius: 6px;
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: #0f172a;
+  background: #f8fafc;
+  text-align: right;
+}
+
+input[type="number"]:focus {
+  outline: 2px solid var(--blue);
+  border-color: var(--blue);
+  background: #ffffff;
+}
+
+.analysis-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-bottom: 12px;
+}
+
+.analysis-header h2 {
+  margin-bottom: 0;
+}
+
+.btn-group {
+  display: flex;
+  gap: 8px;
+}
+
+button {
+  background: #0f172a;
+  color: #fff;
+  border: none;
+  padding: 8px 14px;
+  border-radius: 6px;
+  font-size: 0.85rem;
+  font-weight: 600;
+  cursor: pointer;
+  transition: opacity 0.2s;
+}
+
+button:hover {
+  opacity: 0.9;
+}
+
+button.secondary {
+  background: #e2e8f0;
+  color: #1e293b;
+}
+
+.status-banner {
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  margin-bottom: 14px;
+  text-align: center;
+}
+
+.status-balanced {
+  background: #dcfce7;
+  color: #166534;
+  border: 1px solid #86efac;
+}
+
+.status-left {
+  background: #dbeafe;
+  color: #1e40af;
+  border: 1px solid #93c5fd;
+}
+
+.status-right {
+  background: #fee2e2;
+  color: #991b1b;
+  border: 1px solid #fca5a5;
+}
+
+.formula-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 14px;
+}
+
+.formula-box {
+  background: #f8fafc;
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  padding: 12px;
+}
+
+.formula-box h3 {
+  font-size: 0.9rem;
+  color: #334155;
+  margin-bottom: 6px;
+}
+
+.formula-text {
+  font-size: 0.88rem;
+  color: #475569;
+  margin-bottom: 6px;
+}
+
+.calc-result {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: #0f172a;
+}
+
+@media (max-width: 700px) {
+  .panel-grid,
+  .formula-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* Atur lebar header agar sejajar dengan container utama */
+header {
+  max-width: 920px;
+  margin: 0 auto 20px;
+  text-align: center;
+}
+
+/* Boks nama kelompok rata kiri dengan efek lampu RGB di pinggirnya */
+.group-box {
+  position: relative;
+  background: var(--surface);
+  border: 3px solid transparent;
+  border-radius: 12px;
+  padding: 12px 18px;
+  max-width: 440px;
+  margin: 0 auto 16px 0; /* Rata kiri */
+  text-align: left;
+  background-image:
+    linear-gradient(var(--surface), var(--surface)),
+    linear-gradient(90deg, #ef4444, #f59e0b, #10b981, #3b82f6, #8b5cf6, #ec4899, #ef4444);
+  background-origin: border-box;
+  background-clip: padding-box, border-box;
+  background-size: 100% 100%, 300% 100%;
+  animation: rgbBorderMove 4s linear infinite, rgbGlowPulse 3s ease-in-out infinite alternate;
+}
+
+.group-title {
+  font-weight: 700;
+  font-size: 0.95rem;
+  color: #0f172a;
+  margin-bottom: 4px;
+}
+
+.group-list {
+  padding-left: 20px;
+  font-size: 0.88rem;
+  color: #334155;
+}
+
+.group-list li {
+  margin-bottom: 2px;
+}
+
+/* Animasi pergerakan warna lampu di garis pinggir */
+@keyframes rgbBorderMove {
+  0% {
+    background-position: 0 0, 0% 50%;
+  }
+  100% {
+    background-position: 0 0, 300% 50%;
+  }
+}
+
+/* Animasi pendaran cahaya lampu di luar boks */
+@keyframes rgbGlowPulse {
+  0% {
+    box-shadow: 0 0 10px rgba(239, 68, 68, 0.35), 0 0 18px rgba(59, 130, 246, 0.25);
+  }
+  50% {
+    box-shadow: 0 0 12px rgba(16, 185, 129, 0.4), 0 0 20px rgba(245, 158, 11, 0.3);
+  }
+  100% {
+    box-shadow: 0 0 12px rgba(139, 92, 246, 0.4), 0 0 20px rgba(236, 72, 153, 0.3);
+  }
+}
